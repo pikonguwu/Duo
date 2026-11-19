@@ -1,0 +1,20 @@
+# DINO-DiT scaling 8h（原入口 zjs/test_dinodit_scaling_8h_20261111 --tier 8）
+python: /home/ubuntu/workspace/pi05-i42-rollout-20261019/.venv/bin/python
+rig: rigs/single-piperx-0.yaml
+start_pose: poses/box.json
+env: {DIT_MIT_DUO_GATE: 1}
+
+model:
+  type: dit
+  checkpoint: /home/ubuntu/workspace/zjs/dinodit_scaling_8h_20261111/00008596/policy_ema.pt
+  smooth_window: 7
+
+rtc: {enabled: true, execution_horizon: 15, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 35
+  blend_steps: 8
+  seed: 0
+  force_start: true
+  duration_s: 600

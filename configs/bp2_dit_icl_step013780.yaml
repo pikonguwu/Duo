@@ -1,0 +1,28 @@
+# [bi-piperx-2] ICL DiT 折盒放玩偶 step 13780（原入口 myd/dit_three_weights_20261118 --model 13780 / wbx/infer.sh）
+# 换 6220 或 11970 只需改 checkpoint 一行；wbx/dit_mit 自动识别模型布局并挂载 station2_y 横向保护。
+python: /home/ubuntu/myd/miniconda3/envs/lerobot_session/bin/python
+pythonpath:
+  - /home/ubuntu/myd/workspace/lerobot_session/src
+  - /home/ubuntu/myd/workspace/yyq/dit_mit_pydeps
+rig: rigs/bi-piperx-2.yaml
+start_pose: poses/zero.json
+env:
+  DIT_MIT_DUO_GATE: 1
+  DINOV2_PATH: /home/ubuntu/wbx/models/dinov2-base
+
+model:
+  type: dit
+  checkpoint: /mnt/sda/wbx/foldbox_r3rescreened83_resume4134_ep20_4090x8_20261117/step_013780.pt
+  sample_steps: 10
+  smooth_window: 7
+
+rtc: {enabled: true, execution_horizon: 10, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 20
+  blend_steps: 8
+  seed: 0
+  force_start: false
+  travel_tol_deg: 45.0
+  duration_s: 135

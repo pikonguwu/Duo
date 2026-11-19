@@ -1,0 +1,30 @@
+# [bi-piperx-2] pi0.5 折盒放玩偶 TXL pi05va（toy383 step 1000；原入口 zjs/test_pi05_toy383_step1000_20261108）
+# 机器人驱动走 lerobot_session，模型在独立 worker 子进程里跑（避开两个 lerobot 包冲突），单位自动按 rad_ratio 换算。
+python: /home/ubuntu/myd/miniconda3/envs/lerobot_session/bin/python
+pythonpath:
+  - /home/ubuntu/myd/workspace/lerobot_session/src
+  - /home/ubuntu/myd/workspace/yyq/dit_mit_pydeps
+rig: rigs/bi-piperx-2.yaml
+start_pose: poses/zero.json
+
+worker:
+  python: /home/ubuntu/txl/envs/pi05_infer_torch210/bin/python
+  pythonpath:
+    - /home/ubuntu/txl/pi05_inference/vendor
+
+model:
+  type: pi05
+  checkpoint: /home/ubuntu/workspace/zjs/checkpoint/pi05_toy383_from54910000_wsd10000_20261107_step001000
+  units: rad_ratio
+  smooth_window: 0
+
+rtc: {enabled: true, execution_horizon: 5, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 10
+  blend_steps: 0
+  seed: 0
+  force_start: false
+  travel_tol_deg: 45.0
+  duration_s: 135

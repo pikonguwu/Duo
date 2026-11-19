@@ -1,0 +1,62 @@
+# bi-piperx-2（192.168.10.222）：左右腕 ZMQ（5555 / 5556）+ 头部 OpenCV V4L2 相机
+# wbx/dit_mit 自带 station2_y.json 横向安全包络；dry / engage 期间自动暂停抢占头相机的采集服务并在退出时恢复。
+dit_mit: /home/ubuntu/wbx/dit_mit
+pause_service: quic-quick-field.service
+
+robot:
+  type: bi_piperx_follower
+  id: bi_piperx_follower
+  left_arm_config:
+    port: can0
+    firmware_profile: v189
+    speed_percent: 100
+    stream_hz: 100
+    track_tau_s: 0.08
+    max_joint_speed: 120
+    max_joint_accel: 700
+    disable_on_disconnect: false
+    cameras:
+      cam:
+        type: zmq
+        camera_name: left_cam
+        server_address: 127.0.0.1
+        port: 5555
+        width: 640
+        height: 480
+        fps: 30
+        color_mode: rgb
+        warmup_s: 1
+        first_frame_timeout_s: 60
+  right_arm_config:
+    port: can1
+    firmware_profile: v189
+    speed_percent: 100
+    stream_hz: 100
+    track_tau_s: 0.08
+    max_joint_speed: 120
+    max_joint_accel: 700
+    disable_on_disconnect: false
+    cameras:
+      cam:
+        type: zmq
+        camera_name: right_cam
+        server_address: 127.0.0.1
+        port: 5556
+        width: 640
+        height: 480
+        fps: 30
+        color_mode: rgb
+        warmup_s: 1
+        first_frame_timeout_s: 60
+  cameras:
+    head_cam:
+      type: opencv
+      index_or_path: /dev/v4l/by-path/pci-0000:00:14.0-usb-0:6:1.3-video-index0
+      width: 640
+      height: 480
+      fps: 30
+      fourcc: YUYV
+      warmup_s: 10
+      first_frame_timeout_s: 60
+dataset:
+  fps: 30

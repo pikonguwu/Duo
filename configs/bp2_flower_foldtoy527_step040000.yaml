@@ -1,0 +1,27 @@
+# [bi-piperx-2] FLOWER 折盒放玩偶 step 40000 EMA（原入口 zjs/test_flower_foldtoy527_step040000_20261119）
+# FLOWER 环境可直接 import 采集栈 lerobot，单进程即可跑；若改用 lerobot_session 主进程也可像 pi05 一样加 worker: 段。
+python: /home/ubuntu/workspace/yyq/envs/flower/bin/python
+pythonpath:
+  - /home/ubuntu/workspace/zjs/test_flower_foldtoy527_step040000_20261119/pydeps
+  - /home/ubuntu/workspace/lerobot_session/src
+rig: rigs/bi-piperx-2.yaml
+start_pose: poses/zero.json
+
+model:
+  type: flower
+  checkpoint: /home/ubuntu/workspace/zjs/checkpoint/flower_foldtoy527_step040000/last_ema.pt
+  task: Fold the box and place the toy.
+  units: rad_ratio_contiguous
+  image_norm: imagenet       # 对齐 bp2 原 flower_policy.py（使用 model.py 的 ImageNet mean/std）
+  smooth_window: 7
+  clip_limits: true
+
+rtc: {enabled: true, execution_horizon: 15, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 20
+  blend_steps: 8
+  seed: 0
+  force_start: true
+  duration_s: 600

@@ -1,0 +1,64 @@
+# single-piperx-0（192.168.10.186）：3 路 ZMQ 相机（5555 / 5556 / 5557）
+dit_mit: /home/ubuntu/workspace/pi05-i42-rollout-20261019/upstream/YYQ_Quic_EX/dit_mit
+
+robot:
+  type: bi_piperx_follower
+  id: bi_piperx_follower
+  left_arm_config:
+    port: can0
+    firmware_profile: v189
+    speed_percent: 100
+    stream_hz: 100
+    track_tau_s: 0.08
+    max_joint_speed: 120
+    max_joint_accel: 700
+    disable_on_disconnect: false
+    startup_ramp_speed: 20
+    cameras:
+      cam:
+        type: zmq
+        camera_name: left_cam
+        server_address: 127.0.0.1
+        port: 5555
+        width: 640
+        height: 480
+        fps: 30
+        color_mode: rgb
+        warmup_s: 0
+        first_frame_timeout_s: 10
+  right_arm_config:
+    port: can1
+    firmware_profile: v189
+    speed_percent: 100
+    stream_hz: 100
+    track_tau_s: 0.08
+    max_joint_speed: 120
+    max_joint_accel: 700
+    disable_on_disconnect: false
+    startup_ramp_speed: 20
+    cameras:
+      cam:
+        type: zmq
+        camera_name: right_cam
+        server_address: 127.0.0.1
+        port: 5556
+        width: 640
+        height: 480
+        fps: 30
+        color_mode: rgb
+        warmup_s: 0
+        first_frame_timeout_s: 10
+  cameras:
+    head_cam:
+      type: zmq
+      camera_name: head_cam
+      server_address: 127.0.0.1
+      port: 5557
+      width: 640
+      height: 480
+      fps: 30
+      color_mode: rgb
+      warmup_s: 0
+      first_frame_timeout_s: 10
+dataset:
+  fps: 30

@@ -1,0 +1,21 @@
+# pi0.5 盒子 PPU8 final step 17412（原入口 zjs/pi05_ppu8_20261102）
+python: /home/ubuntu/workspace/pi05-i42-rollout-20261019/.venv/bin/python
+rig: rigs/single-piperx-0.yaml
+start_pose: poses/box.json
+
+model:
+  type: pi05
+  checkpoint: /home/ubuntu/checkpoint/pi05_box_ppu8_20261028/017412/pretrained_model
+  tokenizer: assets/paligemma_tokenizer      # 相对 quic_run 目录
+  task: Sort these packages
+  smooth_window: 7
+
+rtc: {enabled: true, execution_horizon: 15, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:                     # = dit_mit.runner.RunOptions 的字段
+  fps: 30
+  chunk_size: 35         # 每 35 步重新推理一次
+  blend_steps: 8
+  seed: 0
+  force_start: true
+  duration_s: 60

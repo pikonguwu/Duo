@@ -1,0 +1,45 @@
+{
+  "source_session": "/home/ubuntu/workspace/lerobot_session/data/20260923_134457_L_grasp_R_push",
+  "episode": 4,
+  "start_s": 59.6,
+  "fps": 30.0,
+  "frame_index_within_episode": 1788,
+  "action_target": [
+    -20.23002052307129,
+    88.7327880859375,
+    -44.92048645019531,
+    40.41779708862305,
+    -7.247295379638672,
+    -35.47401809692383,
+    38.706932067871094,
+    -23.588224411010742,
+    90.18319702148438,
+    -69.40899658203125,
+    65.69000244140625,
+    -5.652830123901367,
+    -93.08100128173828,
+    47.95000076293945
+  ],
+  "recorded_measured_state": [
+    -19.8700008392334,
+    87.6719970703125,
+    -44.474998474121094,
+    39.97800064086914,
+    -8.63700008392334,
+    -35.86199951171875,
+    38.43000030517578,
+    -23.013999938964844,
+    90.91400146484375,
+    -69.59200286865234,
+    65.5,
+    -5.110000133514404,
+    -93.33699798583984,
+    47.66999816894531
+  ],
+  "source_files": {
+    "/home/ubuntu/workspace/lerobot_session/data/20260923_134457_L_grasp_R_push/meta/info.json": "fe2fdd22d29bb76151cc2ef1885d3bf93ac1cd7b5ac178e6694fde1773d85b72",
+    "/home/ubuntu/workspace/lerobot_session/data/20260923_134457_L_grasp_R_push/meta/stats.json": "413d996a4196b8a270f7baddf33264d04eb8fc548e63d22bab5b6469d2e829ef"
+  },
+  "physical_reset_executed": false,
+  "movement_path_verified": false
+}
