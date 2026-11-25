@@ -1,0 +1,32 @@
+{
+  "run_id": "box_packing_flower",
+  "dataset_root": "data/box_packing",
+  "vlm": "assets/Florence-2-large",
+  "init_mode": "official_flower_large",
+  "pretrained_head": "assets/360000_model_weights.pt",
+  "robot_name": "PiPER-X",
+  "gate": "open",
+  "chunk": 50,
+  "control_hz": 30,
+  "sampling_steps": 4,
+  "updates": 19000,
+  "early_stop_patience": 50,
+  "global_batch": 640,
+  "microbatch": 32,
+  "workers": 4,
+  "seed": 42,
+  "lr_head": 0.0001,
+  "lr_vlm": 1e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0.05,
+  "warmup_updates": 100,
+  "final_lr_scale": 0.1,
+  "grad_clip": 1.0,
+  "activation_checkpointing": true,
+  "save_every": 1000,
+  "primary_checkpoint": "final",
+  "action_mode": "absolute"
+}

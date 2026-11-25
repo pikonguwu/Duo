@@ -1,0 +1,769 @@
+{
+  "protocol": {
+    "tasks": [
+      "adjust_bottle",
+      "beat_block_hammer",
+      "blocks_ranking_rgb",
+      "blocks_ranking_size",
+      "click_alarmclock",
+      "click_bell",
+      "dump_bin_bigbin",
+      "grab_roller",
+      "handover_block",
+      "handover_mic",
+      "hanging_mug",
+      "lift_pot",
+      "move_can_pot",
+      "move_pillbottle_pad",
+      "move_playingcard_away",
+      "move_stapler_pad",
+      "open_laptop",
+      "open_microwave",
+      "pick_diverse_bottles",
+      "pick_dual_bottles",
+      "place_a2b_left",
+      "place_a2b_right",
+      "place_bread_basket",
+      "place_bread_skillet",
+      "place_burger_fries",
+      "place_can_basket",
+      "place_cans_plasticbox",
+      "place_container_plate",
+      "place_dual_shoes",
+      "place_empty_cup",
+      "place_fan",
+      "place_mouse_pad",
+      "place_object_basket",
+      "place_object_scale",
+      "place_object_stand",
+      "place_phone_stand",
+      "place_shoe",
+      "press_stapler",
+      "put_bottles_dustbin",
+      "put_object_cabinet",
+      "rotate_qrcode",
+      "scan_object",
+      "shake_bottle",
+      "shake_bottle_horizontally",
+      "stack_blocks_three",
+      "stack_blocks_two",
+      "stack_bowls_three",
+      "stack_bowls_two",
+      "stamp_seal",
+      "turn_switch"
+    ],
+    "episodes_per_task_setting": 100,
+    "settings": [
+      "demo_clean",
+      "demo_randomized"
+    ],
+    "instruction_type": {
+      "demo_clean": "seen",
+      "demo_randomized": "unseen"
+    },
+    "seed": 0,
+    "start_seed": 100000,
+    "expert_filter": true,
+    "original_task_step_limits": true,
+    "action_chunk": 50,
+    "robotwin_commit": "bf44be51cf5717a5595ce59447f2cf5263d2aa95"
+  },
+  "clean_training": {
+    "episode_stride": 550,
+    "episodes_per_task": 50
+  },
+  "flower": {
+    "physical7": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    },
+    "single14": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    },
+    "joint12_gripper2": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    },
+    "semantic4": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    },
+    "scalar14": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    },
+    "separate_heads": {
+      "batch": 512,
+      "updates": 20000,
+      "cosine_steps": 20000,
+      "head_lr": 0.0004,
+      "vlm_lr": 8e-05,
+      "probe_every": 250
+    }
+  },
+  "interact": {
+    "steps": 40000,
+    "batch_per_rank": 128,
+    "lr": 0.0001,
+    "backbone_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "warmup": 1000,
+    "kl_weight": 10.0,
+    "seed": 42,
+    "probe_every": 2000
+  },
+  "smolvla": {
+    "baseline": {
+      "dataset": {
+        "repo_id": "lerobot/robotwin_unified",
+        "root": "data/robotwin",
+        "video_backend": "pyav"
+      },
+      "policy": {
+        "type": "smolvla",
+        "n_obs_steps": 1,
+        "input_features": {
+          "observation.state": {
+            "type": "STATE",
+            "shape": [
+              14
+            ]
+          },
+          "observation.images.camera1": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.images.camera2": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.images.camera3": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          }
+        },
+        "output_features": {
+          "action": {
+            "type": "ACTION",
+            "shape": [
+              14
+            ]
+          }
+        },
+        "device": "cuda",
+        "use_amp": false,
+        "push_to_hub": false,
+        "repo_id": null,
+        "private": null,
+        "tags": null,
+        "license": null,
+        "chunk_size": 50,
+        "n_action_steps": 50,
+        "normalization_mapping": {
+          "VISUAL": "IDENTITY",
+          "STATE": "MEAN_STD",
+          "ACTION": "MEAN_STD"
+        },
+        "max_state_dim": 32,
+        "max_action_dim": 32,
+        "resize_imgs_with_padding": [
+          512,
+          512
+        ],
+        "empty_cameras": 0,
+        "adapt_to_pi_aloha": false,
+        "use_delta_joint_actions_aloha": false,
+        "tokenizer_max_length": 48,
+        "num_steps": 10,
+        "use_cache": true,
+        "freeze_vision_encoder": false,
+        "train_expert_only": false,
+        "train_state_proj": true,
+        "optimizer_lr": 0.0001,
+        "optimizer_betas": [
+          0.9,
+          0.95
+        ],
+        "optimizer_eps": 1e-08,
+        "optimizer_weight_decay": 1e-10,
+        "optimizer_grad_clip_norm": 10,
+        "scheduler_warmup_steps": 1000,
+        "scheduler_decay_steps": 100000,
+        "scheduler_decay_lr": 2.5e-06,
+        "vlm_model_name": "assets/smolvlm",
+        "load_vlm_weights": true,
+        "add_image_special_tokens": false,
+        "attention_mode": "cross_attn",
+        "prefix_length": 0,
+        "pad_language_to": "max_length",
+        "num_expert_layers": 0,
+        "num_vlm_layers": 16,
+        "self_attn_every_n_layers": 2,
+        "expert_width_multiplier": 0.75,
+        "min_period": 0.004,
+        "max_period": 4.0,
+        "pretrained_path": "assets/smolvla"
+      },
+      "output_dir": "runs/smolvla-baseline",
+      "job_name": "smolvla_robotwin_baseline",
+      "seed": 1000,
+      "batch_size": 4,
+      "steps": 100000,
+      "num_workers": 4,
+      "prefetch_factor": 2,
+      "log_freq": 10,
+      "save_freq": 5000,
+      "env_eval_freq": 0,
+      "wandb": {
+        "enable": false
+      },
+      "rename_map": {
+        "observation.images.cam_high": "observation.images.camera1",
+        "observation.images.cam_left_wrist": "observation.images.camera2",
+        "observation.images.cam_right_wrist": "observation.images.camera3"
+      },
+      "use_policy_training_preset": false,
+      "optimizer": {
+        "type": "adamw",
+        "lr": 0.0001,
+        "weight_decay": 1e-10,
+        "grad_clip_norm": 10.0,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08
+      },
+      "scheduler": {
+        "type": "cosine_decay_with_warmup",
+        "num_warmup_steps": 1000,
+        "num_decay_steps": 100000,
+        "peak_lr": 0.0001,
+        "decay_lr": 2.5e-06
+      }
+    },
+    "duo": {
+      "dataset": {
+        "repo_id": "lerobot/robotwin_unified",
+        "root": "data/robotwin",
+        "image_transforms": {
+          "enable": false,
+          "max_num_transforms": 3,
+          "random_order": false,
+          "tfs": {
+            "brightness": {
+              "weight": 1.0,
+              "type": "ColorJitter",
+              "kwargs": {
+                "brightness": [
+                  0.8,
+                  1.2
+                ]
+              }
+            },
+            "contrast": {
+              "weight": 1.0,
+              "type": "ColorJitter",
+              "kwargs": {
+                "contrast": [
+                  0.8,
+                  1.2
+                ]
+              }
+            },
+            "saturation": {
+              "weight": 1.0,
+              "type": "ColorJitter",
+              "kwargs": {
+                "saturation": [
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            "hue": {
+              "weight": 1.0,
+              "type": "ColorJitter",
+              "kwargs": {
+                "hue": [
+                  -0.05,
+                  0.05
+                ]
+              }
+            },
+            "sharpness": {
+              "weight": 1.0,
+              "type": "SharpnessJitter",
+              "kwargs": {
+                "sharpness": [
+                  0.5,
+                  1.5
+                ]
+              }
+            },
+            "affine": {
+              "weight": 1.0,
+              "type": "RandomAffine",
+              "kwargs": {
+                "degrees": [
+                  -5.0,
+                  5.0
+                ],
+                "translate": [
+                  0.05,
+                  0.05
+                ]
+              }
+            }
+          }
+        },
+        "revision": null,
+        "use_imagenet_stats": true,
+        "video_backend": "pyav",
+        "return_uint8": false,
+        "depth_output_unit": "mm",
+        "streaming": false,
+        "eval_split": 0.0
+      },
+      "env": null,
+      "policy": {
+        "type": "smolvla_duo",
+        "n_obs_steps": 1,
+        "input_features": {
+          "observation.state": {
+            "type": "STATE",
+            "shape": [
+              14
+            ]
+          },
+          "observation.images.camera1": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.images.camera2": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.images.camera3": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          }
+        },
+        "output_features": {
+          "action": {
+            "type": "ACTION",
+            "shape": [
+              14
+            ]
+          }
+        },
+        "device": "cuda",
+        "use_amp": false,
+        "use_peft": false,
+        "push_to_hub": false,
+        "repo_id": null,
+        "private": null,
+        "tags": null,
+        "license": null,
+        "pretrained_path": "assets/smolvla",
+        "pretrained_revision": null,
+        "chunk_size": 50,
+        "n_action_steps": 50,
+        "normalization_mapping": {
+          "VISUAL": "IDENTITY",
+          "STATE": "MEAN_STD",
+          "ACTION": "MEAN_STD"
+        },
+        "max_state_dim": 32,
+        "max_action_dim": 32,
+        "resize_imgs_with_padding": [
+          512,
+          512
+        ],
+        "empty_cameras": 0,
+        "adapt_to_pi_aloha": false,
+        "use_delta_joint_actions_aloha": false,
+        "tokenizer_max_length": 48,
+        "num_steps": 10,
+        "use_cache": true,
+        "freeze_vision_encoder": false,
+        "train_expert_only": false,
+        "train_state_proj": true,
+        "optimizer_lr": 0.0001,
+        "optimizer_betas": [
+          0.9,
+          0.95
+        ],
+        "optimizer_eps": 1e-08,
+        "optimizer_weight_decay": 1e-10,
+        "optimizer_grad_clip_norm": 10.0,
+        "scheduler_warmup_steps": 1000,
+        "scheduler_decay_steps": 100000,
+        "scheduler_decay_lr": 2.5e-06,
+        "vlm_model_name": "assets/smolvlm",
+        "load_vlm_weights": true,
+        "add_image_special_tokens": false,
+        "attention_mode": "cross_attn",
+        "prefix_length": 0,
+        "pad_language_to": "max_length",
+        "num_expert_layers": 0,
+        "num_vlm_layers": 16,
+        "self_attn_every_n_layers": 2,
+        "expert_width_multiplier": 0.75,
+        "min_period": 0.004,
+        "max_period": 4.0,
+        "rtc_config": null,
+        "compile_model": false,
+        "compile_mode": "max-autotune",
+        "duo_architecture": "flower_large_shared_duo_causal_v1",
+        "duo_gate_mode": "open",
+        "duo_precision_phase": "initial"
+      },
+      "reward_model": null,
+      "output_dir": "runs/smolvla-duo",
+      "job_name": "smolvla_duo_flower_standard_100k",
+      "resume": false,
+      "seed": 1000,
+      "cudnn_deterministic": false,
+      "num_workers": 4,
+      "batch_size": 4,
+      "prefetch_factor": 2,
+      "persistent_workers": true,
+      "steps": 100000,
+      "env_eval_freq": 0,
+      "log_freq": 10,
+      "eval_steps": 0,
+      "max_eval_samples": 0,
+      "tolerance_s": 0.0001,
+      "save_checkpoint": true,
+      "save_freq": 5000,
+      "use_policy_training_preset": false,
+      "optimizer": {
+        "type": "adamw",
+        "lr": 0.0001,
+        "weight_decay": 1e-10,
+        "grad_clip_norm": 10.0,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08
+      },
+      "scheduler": {
+        "type": "cosine_decay_with_warmup",
+        "num_warmup_steps": 1000,
+        "num_decay_steps": 100000,
+        "peak_lr": 0.0001,
+        "decay_lr": 2.5e-06
+      },
+      "eval": {
+        "n_episodes": 50,
+        "batch_size": 50,
+        "use_async_envs": true,
+        "recording": false,
+        "recording_repo_id": null,
+        "recording_private": false
+      },
+      "wandb": {
+        "enable": false,
+        "disable_artifact": false,
+        "project": "lerobot",
+        "entity": null,
+        "notes": null,
+        "run_id": null,
+        "mode": null,
+        "add_tags": true
+      },
+      "peft": null,
+      "job": {
+        "target": null,
+        "image": "huggingface/lerobot-gpu:latest",
+        "timeout": "2d",
+        "detach": false,
+        "tags": []
+      },
+      "save_checkpoint_to_hub": false,
+      "sample_weighting": null,
+      "rename_map": {
+        "observation.images.cam_high": "observation.images.camera1",
+        "observation.images.cam_left_wrist": "observation.images.camera2",
+        "observation.images.cam_right_wrist": "observation.images.camera3"
+      }
+    }
+  },
+  "pi05": {
+    "baseline": {
+      "dataset": {
+        "repo_id": "lerobot/robotwin_unified",
+        "root": "data/robotwin",
+        "video_backend": "pyav"
+      },
+      "policy": {
+        "type": "pi05",
+        "pretrained_path": "assets/pi05",
+        "device": "cuda",
+        "use_amp": true,
+        "push_to_hub": false,
+        "gradient_checkpointing": true,
+        "compile_model": false,
+        "optimizer_lr": 2.5e-05,
+        "scheduler_warmup_steps": 1000,
+        "scheduler_decay_steps": 45000
+      },
+      "output_dir": "runs/pi05-baseline",
+      "job_name": "pi05_robotwin_baseline_clean2500",
+      "seed": 42,
+      "batch_size": 4,
+      "num_workers": 8,
+      "prefetch_factor": 2,
+      "steps": 45000,
+      "save_freq": 15000,
+      "log_freq": 10,
+      "env_eval_freq": 0,
+      "eval_steps": 0,
+      "wandb": {
+        "enable": false
+      }
+    },
+    "duo": {
+      "dataset": {
+        "repo_id": "lerobot/robotwin_unified",
+        "root": "data/robotwin",
+        "video_backend": "pyav"
+      },
+      "policy": {
+        "type": "pi05",
+        "pretrained_path": "assets/pi05",
+        "device": "cuda",
+        "use_amp": true,
+        "push_to_hub": false,
+        "gradient_checkpointing": true,
+        "compile_model": false,
+        "optimizer_lr": 2.5e-05,
+        "scheduler_warmup_steps": 1000,
+        "scheduler_decay_steps": 45000
+      },
+      "output_dir": "runs/pi05-duo",
+      "job_name": "pi05_robotwin_duo_open_clean2500",
+      "seed": 42,
+      "batch_size": 4,
+      "num_workers": 8,
+      "prefetch_factor": 2,
+      "steps": 45000,
+      "save_freq": 15000,
+      "log_freq": 10,
+      "env_eval_freq": 0,
+      "eval_steps": 0,
+      "wandb": {
+        "enable": false
+      }
+    }
+  },
+  "lilawam": {
+    "stop_after_epochs": 20,
+    "model_variants": {
+      "baseline": {},
+      "duo": {
+        "variant": "duovla"
+      }
+    },
+    "shared": {
+      "common": {
+        "action_dim": 14,
+        "state_dim": 16,
+        "action_chunk_size": 32,
+        "proprio_len": 1,
+        "num_inference_steps": 10,
+        "action_execution_horizon": 16
+      },
+      "dataset": {
+        "type": "robotwin",
+        "dataset_dir": "data/robotwin",
+        "data_mode": "clean",
+        "camera_names": [
+          "head_camera"
+        ],
+        "image_size": [
+          320,
+          240
+        ],
+        "task_cond_dir": "features/task_cond",
+        "image_aug": false,
+        "future_frame_offset": null,
+        "indices_config": {
+          "state_indices": [
+            0
+          ],
+          "camera_indices": [
+            0
+          ],
+          "action_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      },
+      "model": {
+        "num_registers": 2,
+        "use_task_cond": true,
+        "vision_encoder": {
+          "checkpoint_path": "weights/dinov3-vitl16",
+          "feat_layers": [
+            -12,
+            -8,
+            -4
+          ],
+          "include_cls_register": true,
+          "fusion_mode": "concat",
+          "concat": {
+            "proj_type": "linear",
+            "pre_norm": true,
+            "out_dim": null
+          }
+        },
+        "future_feat": {
+          "enabled": true,
+          "target_layer": -4,
+          "num_decoder_layers": 4,
+          "num_heads": 4
+        },
+        "action_expert": {
+          "depth": 12,
+          "hidden_size": 768,
+          "num_heads": 8,
+          "vlm_adapter_num_queries": 64,
+          "adapter_depth": 4
+        }
+      },
+      "training": {
+        "batch_size": 64,
+        "time_sampler": "logit_normal",
+        "time_mu": 0.0,
+        "time_sigma": 1.0,
+        "learning_rate": 0.0002,
+        "lr_min": 5e-05,
+        "weight_decay": 0.01,
+        "betas": [
+          0.9,
+          0.99
+        ],
+        "grad_clip_norm": 1.0,
+        "epochs": 40,
+        "grad_accum_steps": 4,
+        "save_interval_epoch": 1,
+        "lambda_future_feat": 0.5,
+        "use_vel_weight": false,
+        "vel_weight_alpha": 0.2,
+        "vel_weight_sigma": 0.01
+      },
+      "inference": {
+        "smooth_actions": true,
+        "smooth_sigma": 1.0
+      },
+      "system": {
+        "num_workers": 8,
+        "pin_memory": true,
+        "seed": 0
+      }
+    }
+  },
+  "rollout": {
+    "flower": {
+      "task_name": "adjust_bottle",
+      "task_config": "demo_clean",
+      "ckpt_setting": "final",
+      "policy_name": "duo_robotwin.evaluation",
+      "instruction_type": "seen",
+      "seed": 0,
+      "device": "cuda",
+      "gate": "open",
+      "checkpoint": "/path/to/robotwin-duo/last_inference.pt",
+      "florence": "/path/to/Florence-2-large"
+    },
+    "interact": {
+      "task_name": "adjust_bottle",
+      "task_config": "demo_clean",
+      "ckpt_setting": "interact",
+      "policy_name": "duo_robotwin.interact.deploy_policy",
+      "instruction_type": "unseen",
+      "seed": 0,
+      "device": "cuda",
+      "checkpoint": "/path/to/interact/best.pt"
+    }
+  }
+}

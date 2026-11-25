@@ -1,5 +1,5 @@
-# single-piperx-0（192.168.10.186）：3 路 ZMQ 相机（5555 / 5556 / 5557）
-dit_mit: /home/ubuntu/workspace/pi05-i42-rollout-20261019/upstream/YYQ_Quic_EX/dit_mit
+# AgileX Piper X station (3 ZMQ cameras: ports 5555 / 5556 / 5557)
+dit_mit: /path/to/robot_runner
 
 robot:
   type: bi_piperx_follower

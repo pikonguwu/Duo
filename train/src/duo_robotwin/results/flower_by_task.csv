@@ -1,0 +1,101 @@
+task,group,setting,episodes_per_policy,flower_successes,duo_successes
+adjust_bottle,One arm,demo_clean,100,100,100
+adjust_bottle,One arm,demo_randomized,100,58,65
+beat_block_hammer,One arm,demo_clean,100,77,90
+beat_block_hammer,One arm,demo_randomized,100,27,24
+blocks_ranking_rgb,Arms in turn,demo_clean,100,87,97
+blocks_ranking_rgb,Arms in turn,demo_randomized,100,30,65
+blocks_ranking_size,Arms in turn,demo_clean,100,52,71
+blocks_ranking_size,Arms in turn,demo_randomized,100,12,24
+click_alarmclock,One arm,demo_clean,100,99,100
+click_alarmclock,One arm,demo_randomized,100,18,54
+click_bell,One arm,demo_clean,100,100,100
+click_bell,One arm,demo_randomized,100,47,47
+dump_bin_bigbin,One arm,demo_clean,100,75,70
+dump_bin_bigbin,One arm,demo_randomized,100,16,38
+grab_roller,Arms together,demo_clean,100,99,99
+grab_roller,Arms together,demo_randomized,100,74,88
+handover_block,Arms in turn,demo_clean,100,40,46
+handover_block,Arms in turn,demo_randomized,100,24,37
+handover_mic,Arms in turn,demo_clean,100,97,98
+handover_mic,Arms in turn,demo_randomized,100,41,32
+hanging_mug,Arms in turn,demo_clean,100,13,12
+hanging_mug,Arms in turn,demo_randomized,100,0,14
+lift_pot,Arms together,demo_clean,100,91,97
+lift_pot,Arms together,demo_randomized,100,17,30
+move_can_pot,One arm,demo_clean,100,28,72
+move_can_pot,One arm,demo_randomized,100,9,13
+move_pillbottle_pad,One arm,demo_clean,100,56,78
+move_pillbottle_pad,One arm,demo_randomized,100,14,27
+move_playingcard_away,One arm,demo_clean,100,90,97
+move_playingcard_away,One arm,demo_randomized,100,42,76
+move_stapler_pad,One arm,demo_clean,100,25,50
+move_stapler_pad,One arm,demo_randomized,100,6,8
+open_laptop,One arm,demo_clean,100,84,89
+open_laptop,One arm,demo_randomized,100,13,28
+open_microwave,One arm,demo_clean,100,45,68
+open_microwave,One arm,demo_randomized,100,15,25
+pick_diverse_bottles,Arms together,demo_clean,100,45,73
+pick_diverse_bottles,Arms together,demo_randomized,100,32,48
+pick_dual_bottles,Arms together,demo_clean,100,44,80
+pick_dual_bottles,Arms together,demo_randomized,100,44,65
+place_a2b_left,One arm,demo_clean,100,83,78
+place_a2b_left,One arm,demo_randomized,100,31,43
+place_a2b_right,One arm,demo_clean,100,71,69
+place_a2b_right,One arm,demo_randomized,100,26,39
+place_bread_basket,Arms together,demo_clean,100,75,93
+place_bread_basket,Arms together,demo_randomized,100,44,71
+place_bread_skillet,Arms together,demo_clean,100,70,89
+place_bread_skillet,Arms together,demo_randomized,100,24,40
+place_burger_fries,Arms together,demo_clean,100,88,99
+place_burger_fries,Arms together,demo_randomized,100,75,82
+place_can_basket,Arms in turn,demo_clean,100,58,81
+place_can_basket,Arms in turn,demo_randomized,100,13,39
+place_cans_plasticbox,Arms together,demo_clean,100,92,99
+place_cans_plasticbox,Arms together,demo_randomized,100,55,83
+place_container_plate,One arm,demo_clean,100,99,96
+place_container_plate,One arm,demo_randomized,100,58,69
+place_dual_shoes,Arms together,demo_clean,100,26,59
+place_dual_shoes,Arms together,demo_randomized,100,11,33
+place_empty_cup,One arm,demo_clean,100,94,97
+place_empty_cup,One arm,demo_randomized,100,36,75
+place_fan,One arm,demo_clean,100,73,88
+place_fan,One arm,demo_randomized,100,7,41
+place_mouse_pad,One arm,demo_clean,100,23,35
+place_mouse_pad,One arm,demo_randomized,100,4,15
+place_object_basket,Arms in turn,demo_clean,100,68,73
+place_object_basket,Arms in turn,demo_randomized,100,37,45
+place_object_scale,One arm,demo_clean,100,62,88
+place_object_scale,One arm,demo_randomized,100,20,39
+place_object_stand,One arm,demo_clean,100,90,95
+place_object_stand,One arm,demo_randomized,100,39,65
+place_phone_stand,One arm,demo_clean,100,78,89
+place_phone_stand,One arm,demo_randomized,100,27,64
+place_shoe,One arm,demo_clean,100,79,75
+place_shoe,One arm,demo_randomized,100,46,58
+press_stapler,One arm,demo_clean,100,91,88
+press_stapler,One arm,demo_randomized,100,40,43
+put_bottles_dustbin,Arms in turn,demo_clean,100,18,45
+put_bottles_dustbin,Arms in turn,demo_randomized,100,19,23
+put_object_cabinet,Arms in turn,demo_clean,100,26,43
+put_object_cabinet,Arms in turn,demo_randomized,100,13,27
+rotate_qrcode,One arm,demo_clean,100,62,83
+rotate_qrcode,One arm,demo_randomized,100,3,17
+scan_object,Arms together,demo_clean,100,30,15
+scan_object,Arms together,demo_randomized,100,13,14
+shake_bottle,One arm,demo_clean,100,100,100
+shake_bottle,One arm,demo_randomized,100,76,86
+shake_bottle_horizontally,One arm,demo_clean,100,99,99
+shake_bottle_horizontally,One arm,demo_randomized,100,82,89
+stack_blocks_three,Arms in turn,demo_clean,100,80,90
+stack_blocks_three,Arms in turn,demo_randomized,100,20,49
+stack_blocks_two,Arms in turn,demo_clean,100,94,98
+stack_blocks_two,Arms in turn,demo_randomized,100,76,77
+stack_bowls_three,Arms in turn,demo_clean,100,79,83
+stack_bowls_three,Arms in turn,demo_randomized,100,46,61
+stack_bowls_two,Arms in turn,demo_clean,100,95,93
+stack_bowls_two,Arms in turn,demo_randomized,100,68,83
+stamp_seal,One arm,demo_clean,100,50,68
+stamp_seal,One arm,demo_randomized,100,17,36
+turn_switch,One arm,demo_clean,100,34,42
+turn_switch,One arm,demo_randomized,100,16,19

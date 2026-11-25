@@ -1,0 +1,40 @@
+{
+  "model": {
+    "variant": "duo",
+    "architecture": "flower_sharedduo",
+    "gate_mode": "open",
+    "vlm_variant": "large",
+    "vlm_hidden_dim": 1024,
+    "dit_dim": 1024,
+    "layers": 12,
+    "heads": 16,
+    "dropout": 0.1,
+    "gradient_checkpointing": true,
+    "action_dim": 14,
+    "chunk": 50,
+    "sampling_steps": 4,
+    "control_hz": 25,
+    "state_dropout": 0.0
+  },
+  "train": {
+    "global_batch": 512,
+    "updates": 20000,
+    "seed": 42,
+    "lr_vlm": 2e-05,
+    "lr_head": 0.0001,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "warmup_updates": 500,
+    "grad_clip": 1.0,
+    "workers": 8,
+    "save_every": 1000,
+    "checkpoint_selection": "final",
+    "keep_every": 2000
+  },
+  "eval": {
+    "actions_per_chunk": 16
+  }
+}

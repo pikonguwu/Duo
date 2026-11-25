@@ -38,7 +38,7 @@ def check_frame(frames, name):
 class Units:
     """硬件固定是 [L6°, L夹爪mm, R6°, R夹爪mm]；这里负责在模型边界做单位和维度顺序换算。
     - deg_mm               : [L6°, Lg_mm, R6°, Rg_mm]（默认，sp0 模型）
-    - rad_ratio            : [L6_rad, Lg_0..1, R6_rad, Rg_0..1]（交替顺序，如 bp2 TXL pi05va）
+    - rad_ratio            : [L6_rad, Lg_0..1, R6_rad, Rg_0..1] (interleaved left/right order)
     - rad_ratio_contiguous : [L6_rad, R6_rad, Lg_0..1, Rg_0..1]（12 关节在前、2 夹爪在后，如 bp2 FLOWER / QRDF）
     """
     SCHEMAS = ('deg_mm', 'rad_ratio', 'rad_ratio_contiguous')

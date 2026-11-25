@@ -1,5 +1,4 @@
 {
-  "source_session": "/mnt/oss/pre-train/data/20261004_170244_box_grasp",
   "episode": 4,
   "start_s": 164.2,
   "fps": 30,
@@ -52,7 +51,6 @@
     21.200000762939453,
     1.6100000143051147
   ],
-  "source_file": "/mnt/oss/pre-train/data/20261004_170244_box_grasp/data/chunk-000/file-004.parquet",
   "source_sha256": "3df3437f276fac3959627f2c558a60971e5e845eee4fabdc32fa4b3eccaed700",
   "adjustments": "Grippers clamped to existing driver range 0..100 mm; joint angles unchanged.",
   "physical_reset_executed": false

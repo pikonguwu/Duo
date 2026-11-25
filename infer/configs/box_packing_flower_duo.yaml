@@ -1,0 +1,25 @@
+# Box packing — FLOWER-Duo (AgileX Piper X)
+python: /path/to/flower_env/bin/python
+pythonpath:
+  - /path/to/robot_controller/src
+rig: rigs/bi-piperx-2.yaml
+start_pose: poses/zero.json
+
+model:
+  type: flower
+  checkpoint: /path/to/checkpoints/box_packing_flower_duo.pt
+  task: "Place the toy in the box after folding it"
+  units: rad_ratio_contiguous
+  image_norm: imagenet
+  smooth_window: 7
+  clip_limits: true
+
+rtc: {enabled: true, execution_horizon: 15, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 20
+  blend_steps: 8
+  seed: 0
+  force_start: true
+  duration_s: 600

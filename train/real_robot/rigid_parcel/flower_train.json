@@ -1,0 +1,32 @@
+{
+  "run_id": "rigid_parcel_flower",
+  "dataset_root": "data/rigid_parcel",
+  "vlm": "assets/Florence-2-large",
+  "init_mode": "official_flower_large",
+  "pretrained_head": "assets/360000_model_weights.pt",
+  "robot_name": "PiPER-X",
+  "gate": "open",
+  "chunk": 50,
+  "control_hz": 30,
+  "sampling_steps": 4,
+  "updates": 8352,
+  "early_stop_patience": 50,
+  "global_batch": 1024,
+  "microbatch": 32,
+  "workers": 4,
+  "seed": 42,
+  "lr_head": 0.0004,
+  "lr_vlm": 4e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0.05,
+  "warmup_updates": 2000,
+  "final_lr_scale": 0.1,
+  "grad_clip": 1.0,
+  "activation_checkpointing": true,
+  "save_every": 1000,
+  "primary_checkpoint": "final",
+  "action_mode": "absolute"
+}

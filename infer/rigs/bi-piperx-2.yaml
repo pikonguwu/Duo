@@ -1,7 +1,5 @@
-# bi-piperx-2（192.168.10.222）：左右腕 ZMQ（5555 / 5556）+ 头部 OpenCV V4L2 相机
-# wbx/dit_mit 自带 station2_y.json 横向安全包络；dry / engage 期间自动暂停抢占头相机的采集服务并在退出时恢复。
-dit_mit: /home/ubuntu/wbx/dit_mit
-pause_service: quic-quick-field.service
+# AgileX Piper X dual-arm station (wrist ZMQ cameras 5555 / 5556 + head V4L2 camera)
+dit_mit: /path/to/robot_runner
 
 robot:
   type: bi_piperx_follower

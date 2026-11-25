@@ -1,0 +1,20 @@
+# Soft-parcel handling — FLOWER-Duo (AgileX Piper X)
+python: /path/to/flower_env/bin/python
+rig: rigs/single-piperx-0.yaml
+start_pose: poses/soft.json
+
+model:
+  type: flower
+  checkpoint: /path/to/checkpoints/soft_parcel_flower_duo.pt
+  task: "Place the soft parcel on the right, label-side up"
+  smooth_window: 0
+
+rtc: {enabled: true, execution_horizon: 10, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 10
+  blend_steps: 0
+  seed: 0
+  force_start: true
+  duration_s: 600

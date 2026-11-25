@@ -1,0 +1,61 @@
+{
+  "repo_id": "local/I42_original_speed",
+  "fps": 30,
+  "image_resolution": [
+    224,
+    224
+  ],
+  "state_feature": {
+    "dtype": "float32",
+    "names": [
+      "left_joint_1.pos",
+      "left_joint_2.pos",
+      "left_joint_3.pos",
+      "left_joint_4.pos",
+      "left_joint_5.pos",
+      "left_joint_6.pos",
+      "left_gripper.pos",
+      "right_joint_1.pos",
+      "right_joint_2.pos",
+      "right_joint_3.pos",
+      "right_joint_4.pos",
+      "right_joint_5.pos",
+      "right_joint_6.pos",
+      "right_gripper.pos"
+    ],
+    "shape": [
+      14
+    ]
+  },
+  "action_feature": {
+    "dtype": "float32",
+    "names": [
+      "left_joint_1.pos",
+      "left_joint_2.pos",
+      "left_joint_3.pos",
+      "left_joint_4.pos",
+      "left_joint_5.pos",
+      "left_joint_6.pos",
+      "left_gripper.pos",
+      "right_joint_1.pos",
+      "right_joint_2.pos",
+      "right_joint_3.pos",
+      "right_joint_4.pos",
+      "right_joint_5.pos",
+      "right_joint_6.pos",
+      "right_gripper.pos"
+    ],
+    "shape": [
+      14
+    ]
+  },
+  "task_from_original_episode_metadata": true,
+  "camera_mapping": {
+    "head_cam": "observation.images.base_0_rgb",
+    "left_cam": "observation.images.left_wrist_0_rgb",
+    "right_cam": "observation.images.right_wrist_0_rgb"
+  },
+  "use_original_I42_cache_jpegs": true,
+  "time_warp": false,
+  "episode_subset_or_augmentation_added": false
+}

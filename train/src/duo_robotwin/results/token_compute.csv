@@ -1,0 +1,5 @@
+variant,action_head_gflops,encoder_gflops,total_gflops,relative_action_head_cost
+physical7,192.2208,547.5506,739.7714,1.0
+semantic4,346.2783,547.5506,893.8288,1.8015
+scalar14,1175.5479,547.5506,1723.0984,6.1156
+single14,115.2604,547.1968,662.4572,0.5996

@@ -1,0 +1,21 @@
+# Soft-parcel handling — pi0.5 (AgileX Piper X)
+python: /path/to/pi05_env/bin/python
+rig: rigs/single-piperx-0.yaml
+start_pose: poses/soft.json
+
+model:
+  type: pi05
+  checkpoint: /path/to/checkpoints/soft_parcel_pi05/pretrained_model
+  tokenizer: assets/paligemma_tokenizer
+  task: "Place the soft parcel on the right, label-side up"
+  smooth_window: 7
+
+rtc: {enabled: true, execution_horizon: 15, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 35
+  blend_steps: 8
+  seed: 0
+  force_start: true
+  duration_s: 600

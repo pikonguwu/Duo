@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "repo_id": "local/rigid_parcel",
+    "root": "data/rigid_parcel",
+    "video_backend": "pyav"
+  },
+  "policy": {
+    "type": "pi05",
+    "pretrained_path": "assets/pi05",
+    "device": "cuda",
+    "use_amp": true,
+    "dtype": "bfloat16",
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "gradient_checkpointing": true,
+    "compile_model": false,
+    "optimizer_lr": 2.5e-05,
+    "optimizer_weight_decay": 0.01,
+    "optimizer_grad_clip_norm": 1.0,
+    "scheduler_warmup_steps": 500,
+    "scheduler_decay_steps": 8174,
+    "scheduler_decay_lr": 2.5e-06
+  },
+  "output_dir": "runs/rigid-parcel-pi05",
+  "job_name": "rigid_parcel_pi05",
+  "seed": 42,
+  "batch_size": 64,
+  "steps": 8174,
+  "num_workers": 4,
+  "optimizer": {
+    "type": "adamw",
+    "lr": 2.5e-05,
+    "weight_decay": 0.01,
+    "grad_clip_norm": 1.0,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08
+  },
+  "scheduler": {
+    "type": "cosine_decay_with_warmup",
+    "num_warmup_steps": 500,
+    "num_decay_steps": 8174,
+    "peak_lr": 2.5e-05,
+    "decay_lr": 2.5e-06
+  }
+}

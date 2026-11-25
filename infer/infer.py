@@ -56,7 +56,7 @@ def hardware_guard(preset):
     try:
         fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError as e:
-        raise RuntimeError('another quic_run instance is already holding run.lock') from e
+        raise RuntimeError('another inference instance is already holding run.lock') from e
     for iface in ('can0', 'can1'):
         state = Path(f'/sys/class/net/{iface}/operstate')
         if state.is_file() and state.read_text().strip() != 'up':

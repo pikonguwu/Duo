@@ -1,7 +1,4 @@
-"""pi0.5 统一适配器。自动识别两种权重目录：
-1. 标准 LeRobot pretrained_model 目录（含 policy_preprocessor.json，如 sp0 ppu8、bp2 foldbox_water）
-2. TXL pi05va 目录（含 pi05va_meta.json + tokenizer/，如 bp2 toy383 / toy549 / dagger124）
-"""
+"""pi0.5 real-robot inference wrapper."""
 import json
 from contextlib import nullcontext
 

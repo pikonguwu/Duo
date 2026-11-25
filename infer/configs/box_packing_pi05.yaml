@@ -1,0 +1,27 @@
+# Box packing — pi0.5 (AgileX Piper X)
+python: /path/to/robot_env/bin/python
+pythonpath:
+  - /path/to/robot_controller/src
+rig: rigs/bi-piperx-2.yaml
+start_pose: poses/zero.json
+
+worker:
+  python: /path/to/pi05_env/bin/python
+
+model:
+  type: pi05
+  checkpoint: /path/to/checkpoints/box_packing_pi05/pretrained_model
+  tokenizer: assets/paligemma_tokenizer
+  task: "Place the toy in the box after folding it"
+  units: rad_ratio
+  smooth_window: 0
+
+rtc: {enabled: true, execution_horizon: 5, max_guidance_weight: 10.0, schedule: exp, guide_grippers: false}
+
+run:
+  fps: 30
+  chunk_size: 10
+  blend_steps: 0
+  seed: 0
+  force_start: true
+  duration_s: 600
